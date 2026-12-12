@@ -105,7 +105,7 @@ function desplegable(ico, tit, sub, filas){
     l.innerHTML = "<b>" + f[0] + "</b>"; var s = document.createElement("span"); s.textContent = f[1]; l.appendChild(s);
     var c = document.createElement("button"); c.className = "cp"; c.textContent = "Copiar";
     c.onclick = function(){ copiar(f[1], c); };
-    r.appendChild(l); r.appendChild(c); box.appendChild(r);
+    r.appendChild(l); if (!f[2]) r.appendChild(c); box.appendChild(r);
   });
   b.onclick = function(){ box.classList.toggle("open"); };
   L.appendChild(b); L.appendChild(box);
@@ -119,7 +119,7 @@ var mapa = C.mapaLink || (C.direccion ? "https://www.google.com/maps/search/?api
 if (mapa) link("", "📍", "Cómo llegar", C.direccion, mapa);
 if (C.mercadoPago) link("", "💳", "Pagar con Mercado Pago", "", C.mercadoPago);
 if (C.mpAlias) desplegable("💳", "Pagar con Mercado Pago", "Tocá y copiá el alias", [["Alias Mercado Pago", C.mpAlias]]);
-if (C.transfAlias || C.transfCbu) desplegable("🏦", "Transferencia", "Tocá y copiá los datos", [["Alias", C.transfAlias], ["Banco", C.transfBanco], ["CBU / CVU", C.transfCbu], ["Titular", C.transfTitular]]);
+if (C.transfAlias || C.transfCbu) desplegable("🏦", "Transferencia", "Tocá y copiá los datos", [["Alias", C.transfAlias], ["Banco", C.transfBanco, true], ["CBU / CVU", C.transfCbu], ["Titular", C.transfTitular, true]]);
 if (C.wifiNombre) desplegable("📶", "WiFi del local", "Tocá para ver la clave", [["Red", C.wifiNombre], ["Clave", C.wifiClave]]);
 if (C.instagram) link("", "📷", "Instagram", "", C.instagram);
 if (C.facebook) link("", "👍", "Facebook", "", C.facebook);
