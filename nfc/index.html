@@ -119,7 +119,7 @@ var mapa = C.mapaLink || (C.direccion ? "https://www.google.com/maps/search/?api
 if (mapa) link("", "📍", "Cómo llegar", C.direccion, mapa);
 if (C.mercadoPago) link("", "💳", "Pagar con Mercado Pago", "", C.mercadoPago);
 if (C.mpAlias) {
-  var bmp = document.createElement("a"); bmp.href = /Android/i.test(navigator.userAgent) ? "intent://launch#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.mercadopago.wallet;end" : "mercadopago://";
+  var bmp = document.createElement("a"); bmp.href = "mercadopago://home";
   bmp.className = "btn";
   bmp.innerHTML = '<span class="i">💳</span><span>Pagar con Mercado Pago<span class="s">Se copia el alias y se abre la app</span></span>';
   var bx = document.createElement("div"); bx.className = "box";
