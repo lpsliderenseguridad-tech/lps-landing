@@ -123,10 +123,12 @@ if (C.mpAlias) {
   bmp.className = "btn";
   bmp.innerHTML = '<span class="i">💳</span><span>Pagar con Mercado Pago<span class="s">Se copia el alias y se abre la app</span></span>';
   var bx = document.createElement("div"); bx.className = "box";
-  bx.innerHTML = '<div class="row"><div><b>Alias copiado</b><span></span></div></div><div class="row" style="font-size:14px">En Mercado Pago tocá <strong>Transferir</strong>, pegá el alias y confirmá.</div>';
+  bx.innerHTML = '<div class="row"><div><b>Alias de Mercado Pago</b><span></span></div><button class="cp" type="button">Copiar</button></div><div class="row" style="font-size:14px">En Mercado Pago tocá <strong>Transferir</strong>, pegá el alias y confirmá.</div>';
   bx.querySelector("span").textContent = C.mpAlias;
+  bx.querySelector(".cp").onclick = function(){ copiar(C.mpAlias, this); };
   bmp.onclick = function(){
     var ua = navigator.userAgent;
+    try { var ta = document.createElement("textarea"); ta.value = C.mpAlias; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99); document.execCommand("copy"); document.body.removeChild(ta); } catch(e){}
     try { navigator.clipboard.writeText(C.mpAlias); } catch(e){}
     bx.classList.add("open");
     setTimeout(function(){
