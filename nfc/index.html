@@ -118,7 +118,24 @@ if (C.telefono) link("", "📞", "Llamar", C.telefono, "tel:" + C.telefono);
 var mapa = C.mapaLink || (C.direccion ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.direccion) : "");
 if (mapa) link("", "📍", "Cómo llegar", C.direccion, mapa);
 if (C.mercadoPago) link("", "💳", "Pagar con Mercado Pago", "", C.mercadoPago);
-if (C.mpAlias) desplegable("💳", "Pagar con Mercado Pago", "Tocá y copiá el alias", [["Alias Mercado Pago", C.mpAlias]]);
+if (C.mpAlias) {
+  var bmp = document.createElement("button");
+  bmp.className = "btn";
+  bmp.innerHTML = '<span class="i">💳</span><span>Pagar con Mercado Pago<span class="s">Se copia el alias y se abre la app</span></span>';
+  var bx = document.createElement("div"); bx.className = "box";
+  bx.innerHTML = '<div class="row"><div><b>Alias copiado</b><span></span></div></div><div class="row" style="font-size:14px">En Mercado Pago tocá <strong>Transferir</strong>, pegá el alias y confirmá.</div>';
+  bx.querySelector("span").textContent = C.mpAlias;
+  bmp.onclick = function(){
+    var ua = navigator.userAgent;
+    try { navigator.clipboard.writeText(C.mpAlias); } catch(e){}
+    bx.classList.add("open");
+    setTimeout(function(){
+      if (/Android/i.test(ua)) location.href = "intent://#Intent;scheme=mercadopago;package=com.mercadopago.wallet;end";
+      else if (/iPhone|iPad/i.test(ua)) location.href = "mercadopago://";
+    }, 700);
+  };
+  L.appendChild(bmp); L.appendChild(bx);
+}
 if (C.transfAlias || C.transfCbu) desplegable("🏦", "Transferencia", "Tocá y copiá los datos", [["Alias", C.transfAlias], ["Banco", C.transfBanco, true], ["CBU / CVU", C.transfCbu], ["Titular", C.transfTitular, true]]);
 if (C.wifiNombre) desplegable("📶", "WiFi del local", "Tocá para ver la clave", [["Red", C.wifiNombre], ["Clave", C.wifiClave]]);
 if (C.instagram) link("", "📷", "Instagram", "", C.instagram);
