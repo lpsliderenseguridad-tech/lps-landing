@@ -25,6 +25,11 @@ p.d{color:var(--mut);font-size:14px;margin:10px 0 0}
 .btn.main{background:var(--ac);color:var(--ac2);border-color:var(--ac)}
 .btn.main .i{background:rgba(0,0,0,.12)}
 .btn.main .s{color:rgba(20,22,28,.75)}
+.btn.alert{background:#d62828;color:#fff;border-color:#d62828;animation:lat 2.4s ease-in-out infinite}
+.btn.alert .i{background:rgba(255,255,255,.22)}
+.btn.alert .s{color:rgba(255,255,255,.92)}
+@keyframes lat{0%,100%{box-shadow:0 0 0 0 rgba(214,40,40,.45)}50%{box-shadow:0 0 0 8px rgba(214,40,40,0)}}
+@media (prefers-reduced-motion:reduce){.btn.alert{animation:none}}
 .box{display:none;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:-4px 0 10px}
 .box.open{display:block}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:15px}
@@ -60,6 +65,8 @@ var C = {
   direccion: "Av. Dr. Enrique Gauna 1381, La Carlota, Córdoba",
   horarios: "Lun a Vie 8 a 12 y 16 a 19:30 · Sáb 7 a 12 hs",
   recargaMsg: "Hola, quiero recargar mi matafuego.",
+  comprobanteMsg: "Hola, ya hice la transferencia. Te envío el comprobante.\n\nNombre de quien pagó:\n\nMonto:\n\nPor qué concepto:",
+  vencimientoMsg: "Hola, quiero consultar el vencimiento de un matafuego.\n\nNombre y apellido del dueño del matafuego (si es de otra persona, poné los datos de esa persona):\n\nNúmero de WhatsApp:\n\nNúmero de teléfono:",
   mapaLink: "https://maps.app.goo.gl/zcyA6f7ndAMQXn5E6?g_st=aw",
   resenaGoogle: "https://g.page/r/Cbb5kKHoWcR_EAI/review",
   instagram: "https://www.instagram.com/lpsmatafuego/",
@@ -112,6 +119,7 @@ function desplegable(ico, tit, sub, filas){
 }
 
 if (C.whatsapp && C.recargaMsg) link("main", "🧯", "Recargá tu matafuego", "Consultá por WhatsApp", "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(C.recargaMsg));
+if (C.whatsapp && C.vencimientoMsg) link("alert", "📅", "Consultá tu vencimiento", "Consultanos por WhatsApp", "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(C.vencimientoMsg));
 if (C.resenaGoogle) link("", "⭐", "Dejanos una reseña en Google", "Nos ayuda muchísimo", C.resenaGoogle);
 if (C.whatsapp) link("", "💬", "WhatsApp", "Escribinos ahora", "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(C.mensajeWhatsapp));
 if (C.telefono) link("", "📞", "Llamar", C.telefono, "tel:" + C.telefono);
@@ -139,6 +147,7 @@ if (C.mpAlias) {
   L.appendChild(bmp); L.appendChild(bx);
 }
 if (C.transfAlias || C.transfCbu) desplegable("🏦", "Transferencia", "Tocá y copiá los datos", [["Alias", C.transfAlias], ["Banco", C.transfBanco, true], ["CBU / CVU", C.transfCbu], ["Titular", C.transfTitular, true]]);
+if (C.whatsapp && C.comprobanteMsg) link("", "🧾", "Ya pagué: enviar comprobante", "Se abre WhatsApp para mandarlo", "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(C.comprobanteMsg));
 if (C.wifiNombre) desplegable("📶", "WiFi del local", "Tocá para ver la clave", [["Red", C.wifiNombre], ["Clave", C.wifiClave]]);
 if (C.instagram) link("", "📷", "Instagram", "", C.instagram);
 if (C.facebook) link("", "👍", "Facebook", "", C.facebook);
